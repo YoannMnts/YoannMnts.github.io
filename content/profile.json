@@ -1,22 +1,46 @@
 {
   "name": "Yoann Montesinos",
   "title": "Développeur Unity / C#",
-  "tagline": "À remplacer : une phrase qui résume ce que tu fais et ce que tu cherches (stage, alternance, poste…).",
-  "cv": "",
+  "tagline": "Devenir programmeur dans le jeu vidéo, c’est laisser la possibilité à certains êtres humains de créer tout ce qui se passe dans leur tête. Je pense que c’est pour le meilleur et pour le pire...",
+  "cv": "/assets/uploads/CV_MONTESIONS_Yoann.pdf",
   "about": "À remplacer : quelques lignes sur toi, ton parcours et ce qui te plaît dans le développement de jeux.\n\nLaisse une ligne vide entre deux paragraphes.",
   "skills": [
     {
       "label": "Moteurs & langages",
-      "items": ["Unity", "C#"]
+      "items": [
+        "Unity",
+        "C#"
+      ]
+    },
+    {
+      "label": "Compétences",
+      "items": [
+        "Architecture Orientée Objet",
+        "Architecture Orientée Data (ECS)",
+        "Création de Tools",
+        "Optimisation"
+      ]
     },
     {
       "label": "Outils",
-      "items": ["Git", "GitKraken"]
+      "items": [
+        "Git",
+        "GitKraken"
+      ]
     }
   ],
   "links": [
-    { "label": "GitHub", "url": "https://github.com/YoannMnts" },
-    { "label": "LinkedIn", "url": "" },
-    { "label": "E-mail", "url": "" }
+    {
+      "label": "GitHub",
+      "url": "https://github.com/YoannMnts"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/yoann-montesinos-5649992a1/"
+    },
+    {
+      "label": "E-mail",
+      "url": "yoannmontesinos.pro@gmail.com"
+    }
   ]
 }
