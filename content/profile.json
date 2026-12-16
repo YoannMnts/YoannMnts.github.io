@@ -25,7 +25,9 @@
       "label": "Outils",
       "items": [
         "Git",
-        "GitKraken"
+        "GitKraken",
+        "Unity",
+        "JetBrains Rider"
       ]
     }
   ],
