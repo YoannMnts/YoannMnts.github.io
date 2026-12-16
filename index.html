@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yoann Montesinos — Développeur Unity / C#</title>
+  <meta name="description" content="Portfolio de Yoann Montesinos, développeur Unity / C#. Projets, démos jouables et téléchargements.">
+  <meta name="theme-color" content="#0e1116">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yoann Montesinos — Développeur Unity / C#">
+  <meta property="og:description" content="Projets, démos jouables et téléchargements.">
+  <meta property="og:url" content="https://yoannmontesinos.com/">
+  <link rel="canonical" href="https://yoannmontesinos.com/">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#projets">Aller aux projets</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil" data-bind="name">Portfolio</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <a href="#projets">Projets</a>
+        <a href="#a-propos">À propos</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cv" href="#" hidden>CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero">
+      <div class="container">
+        <p class="hero-eyebrow" data-bind="title"></p>
+        <h1 class="hero-name" data-bind="name"></h1>
+        <p class="hero-tagline" data-bind="tagline"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projets">Voir les projets</a>
+          <a class="btn hero-cv" href="#" hidden>Télécharger mon CV</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projets" class="section">
+      <div class="container">
+        <h2 class="section-title">Projets</h2>
+        <div id="projects-grid" class="projects-grid" aria-live="polite">
+          <p class="state-message">Chargement…</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="a-propos" class="section section-alt">
+      <div class="container about">
+        <h2 class="section-title">À propos</h2>
+        <div class="about-layout">
+          <div id="about-text" class="prose"></div>
+          <div id="skills" class="skills"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <ul id="contact-links" class="contact-links"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> <span data-bind="name"></span></p>
+    </div>
+  </footer>
+
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="project-title">
+    <div class="dialog-bar">
+      <button type="button" class="icon-btn" data-action="prev" aria-label="Projet précédent">←</button>
+      <span class="dialog-counter" aria-live="polite"></span>
+      <button type="button" class="icon-btn" data-action="next" aria-label="Projet suivant">→</button>
+      <button type="button" class="icon-btn dialog-close" data-action="close" aria-label="Fermer">✕</button>
+    </div>
+    <div class="dialog-scroll">
+      <article id="project-detail" class="project-detail"></article>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">Ce portfolio a besoin de JavaScript pour afficher les projets.</p>
+  </noscript>
+</body>
+</html>

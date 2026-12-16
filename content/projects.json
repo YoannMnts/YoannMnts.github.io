@@ -1,0 +1,63 @@
+[
+  {
+    "id": "exemple-1",
+    "title": "Projet exemple 1",
+    "tagline": "À remplacer : le pitch du projet en une phrase.",
+    "cover": "",
+    "year": "2026",
+    "type": "Projet étudiant",
+    "role": "Développeur gameplay",
+    "team": "4 personnes",
+    "duration": "3 mois",
+    "tags": ["Unity", "C#"],
+    "links": [
+      { "label": "Télécharger", "url": "", "primary": true },
+      { "label": "Code source", "url": "https://github.com/YoannMnts", "primary": false }
+    ],
+    "blocks": [
+      {
+        "type": "text",
+        "title": "Le projet",
+        "body": "À remplacer : présentation du jeu.\n\nChaque bloc (texte, image, galerie, vidéo, code) peut être ajouté, supprimé ou déplacé dans Pages CMS."
+      },
+      {
+        "type": "text",
+        "title": "Ma contribution",
+        "body": "À remplacer : ce que tu as fait toi, les problèmes techniques rencontrés et comment tu les as résolus."
+      },
+      {
+        "type": "code",
+        "title": "Exemple de code",
+        "language": "C#",
+        "code": "public sealed class Example : MonoBehaviour\n{\n    private void Update()\n    {\n        // À remplacer par un extrait dont tu es fier.\n    }\n}"
+      },
+      {
+        "type": "video",
+        "url": "",
+        "caption": "Lien YouTube, Vimeo ou fichier .mp4"
+      }
+    ]
+  },
+  {
+    "id": "exemple-2",
+    "title": "Projet exemple 2",
+    "tagline": "À remplacer : le pitch du projet en une phrase.",
+    "cover": "",
+    "year": "2025",
+    "type": "Projet perso",
+    "role": "",
+    "team": "Solo",
+    "duration": "",
+    "tags": ["Unity", "Outil éditeur"],
+    "links": [
+      { "label": "Code source", "url": "https://github.com/YoannMnts", "primary": true }
+    ],
+    "blocks": [
+      {
+        "type": "text",
+        "title": "",
+        "body": "À remplacer : description du projet."
+      }
+    ]
+  }
+]

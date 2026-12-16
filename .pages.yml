@@ -1,0 +1,180 @@
+# Configuration de Pages CMS (https://app.pagescms.org)
+# Décrit ce qui est modifiable dans l'éditeur. Ne change rien au site lui-même.
+
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: projects
+    label: Projets
+    type: file
+    path: content/projects.json
+    format: json
+    list: true
+    fields:
+      - name: id
+        label: Identifiant
+        type: string
+        required: true
+        description: "Minuscules, chiffres et tirets uniquement. Sert au lien direct : `yoannmontesinos.com/#projet-identifiant`"
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: tagline
+        label: Accroche
+        type: string
+        description: Une phrase affichée sur la carte et en haut de la page projet.
+      - name: cover
+        label: Image de couverture
+        type: image
+        description: Format paysage (16/9) conseillé.
+      - name: year
+        label: Année
+        type: string
+      - name: type
+        label: Type de projet
+        type: string
+        description: "Ex. : Projet étudiant, Game jam, Projet perso"
+      - name: role
+        label: Rôle
+        type: string
+      - name: team
+        label: Équipe
+        type: string
+      - name: duration
+        label: Durée
+        type: string
+      - name: tags
+        label: Technos / mots-clés
+        type: string
+        list: true
+      - name: links
+        label: Boutons (téléchargement, démo, code…)
+        type: object
+        list: true
+        description: Les boutons marqués « principal » apparaissent directement sur la carte du projet.
+        fields:
+          - name: label
+            label: Texte du bouton
+            type: string
+            required: true
+          - name: url
+            label: Lien
+            type: string
+            description: itch.io, GitHub Releases, page de démo…
+          - name: primary
+            label: Bouton principal
+            type: boolean
+            default: false
+      - name: blocks
+        label: Contenu de la page projet
+        type: block
+        list: true
+        blockKey: type
+        blocks:
+          - name: text
+            label: Texte
+            fields:
+              - name: title
+                label: Titre (optionnel)
+                type: string
+              - name: body
+                label: Texte
+                type: text
+                description: Laisse une ligne vide entre deux paragraphes.
+          - name: image
+            label: Image
+            fields:
+              - name: src
+                label: Image
+                type: image
+              - name: caption
+                label: Légende
+                type: string
+          - name: gallery
+            label: Galerie
+            fields:
+              - name: images
+                label: Images
+                type: image
+                list: true
+              - name: caption
+                label: Légende
+                type: string
+          - name: video
+            label: Vidéo
+            fields:
+              - name: url
+                label: Lien de la vidéo
+                type: string
+                description: YouTube, Vimeo ou lien direct vers un .mp4
+              - name: caption
+                label: Légende
+                type: string
+          - name: code
+            label: Extrait de code
+            fields:
+              - name: title
+                label: Titre
+                type: string
+              - name: language
+                label: Langage
+                type: string
+                default: C#
+              - name: code
+                label: Code
+                type: code
+                options:
+                  format: csharp
+
+  - name: profile
+    label: Profil & contact
+    type: file
+    path: content/profile.json
+    format: json
+    fields:
+      - name: name
+        label: Nom
+        type: string
+        required: true
+      - name: title
+        label: Titre
+        type: string
+      - name: tagline
+        label: Phrase d'accroche
+        type: text
+      - name: cv
+        label: CV (PDF)
+        type: file
+      - name: about
+        label: À propos
+        type: text
+        description: Laisse une ligne vide entre deux paragraphes.
+      - name: skills
+        label: Compétences
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Catégorie
+            type: string
+            required: true
+          - name: items
+            label: Éléments
+            type: string
+            list: true
+      - name: links
+        label: Liens de contact
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Texte
+            type: string
+            required: true
+          - name: url
+            label: Lien
+            type: string
+            description: "Pour un e-mail : `mailto:ton.adresse@exemple.com`"
