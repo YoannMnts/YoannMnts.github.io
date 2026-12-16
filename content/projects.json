@@ -2,12 +2,12 @@
   {
     "id": "LeReveilAnica",
     "title": "Le Réveil d'Anica",
-    "tagline": "À remplacer : le pitch du projet en une phrase.",
+    "tagline": "Accompagnez et protégez un vieux pèlerin dans son dernier voyage pour sauvegarder ses connaissance",
     "year": "2026 - 2027",
     "type": "PFE",
     "role": "Développeur gameplay",
     "team": "8 personnes",
-    "duration": "6 mois",
+    "duration": "7 mois",
     "tags": [
       "Unity",
       "C#",
