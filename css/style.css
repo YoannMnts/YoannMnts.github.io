@@ -550,6 +550,46 @@ a:hover { color: var(--accent-strong); }
   tab-size: 4;
 }
 
+/* Coloration syntaxique — couleurs du thème sombre de JetBrains Rider */
+.block-code {
+  --code-text: #bdbdbd;
+  --code-keyword: #6c95eb;
+  --code-string: #c9a26d;
+  --code-number: #ed94c0;
+  --code-comment: #85c46c;
+  --code-type: #c191ff;
+  --code-method: #39cc8f;
+  --code-preprocessor: #787878;
+}
+.block-code pre code { color: var(--code-text); }
+.block-code .token.comment { color: var(--code-comment); font-style: italic; }
+.block-code .token.keyword,
+.block-code .token.boolean { color: var(--code-keyword); }
+.block-code .token.string,
+.block-code .token.char,
+.block-code .token.interpolation-string { color: var(--code-string); }
+.block-code .token.interpolation .punctuation { color: var(--code-keyword); }
+.block-code .token.interpolation .expression { color: var(--code-text); }
+.block-code .token.number { color: var(--code-number); }
+.block-code .token.class-name,
+.block-code .token.return-type,
+.block-code .token.type-expression,
+.block-code .token.type-list,
+.block-code .token.generic,
+.block-code .token.attribute .class-name { color: var(--code-type); }
+.block-code .token.function { color: var(--code-method); }
+.block-code .token.preprocessor { color: var(--code-preprocessor); }
+.block-code .token.namespace,
+.block-code .token.operator,
+.block-code .token.punctuation { color: var(--code-text); }
+/* Mots-clés et ponctuation restent dans leur couleur même à l'intérieur d'un type. */
+.block-code .token.class-name .keyword,
+.block-code .token.type-expression .keyword,
+.block-code .token.return-type .keyword { color: var(--code-keyword); }
+.block-code .token.class-name .punctuation,
+.block-code .token.type-list .punctuation,
+.block-code .token.generic .punctuation { color: var(--code-text); }
+
 .detail-nav {
   display: grid;
   grid-template-columns: 1fr 1fr;

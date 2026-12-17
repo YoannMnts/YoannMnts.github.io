@@ -304,12 +304,57 @@ const blockRenderers = {
       }
       setTimeout(() => { copyBtn.textContent = "Copier"; }, 1500);
     });
+    const grammar = CODE_LANGUAGES[text(block.language).toLowerCase()];
     return el("figure", { class: "block-code" }, [
       el("div", { class: "block-code-head" }, [el("span", { text: label || "Code" }), copyBtn]),
-      el("pre", null, [el("code", { text: code })]),
+      el("pre", null, [el("code", { class: grammar ? `language-${grammar}` : null, text: code })]),
     ]);
   },
 };
+
+/* ---------------------------------------------------------
+   Coloration syntaxique (Prism, chargé seulement si besoin)
+   --------------------------------------------------------- */
+
+// Valeurs acceptées dans le champ « Langage » → grammaire Prism.
+const CODE_LANGUAGES = {
+  "c#": "csharp",
+  "cs": "csharp",
+  "csharp": "csharp",
+};
+
+let prismLoading = null;
+
+function loadPrism() {
+  if (!prismLoading) {
+    prismLoading = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "js/vendor/prism.js";
+      script.async = true;
+      script.onload = () => (window.Prism ? resolve(window.Prism) : reject(new Error("Prism absent")));
+      script.onerror = () => reject(new Error("Chargement de Prism impossible"));
+      document.head.append(script);
+    }).catch((error) => {
+      console.warn(error);
+      prismLoading = null; // on pourra réessayer à la prochaine ouverture
+      return null;
+    });
+  }
+  return prismLoading;
+}
+
+async function highlightCode(container) {
+  if (!container.querySelector("code[class*='language-']")) return;
+  const prism = await loadPrism();
+  if (!prism) return; // en cas d'échec, le code reste lisible sans couleurs
+  // Requête après chargement : la fiche affichée a pu changer entre-temps.
+  for (const node of container.querySelectorAll("code[class*='language-']")) {
+    if (!node.dataset.highlighted) {
+      prism.highlightElement(node);
+      node.dataset.highlighted = "true";
+    }
+  }
+}
 
 function renderBlock(block) {
   const render = block && blockRenderers[block.type];
@@ -386,6 +431,7 @@ function showProject(index) {
   state.currentIndex = index;
 
   renderDetail(project, index);
+  highlightCode(dom.detail);
   dom.dialogScroll.scrollTop = 0;
 
   if (switching) {
