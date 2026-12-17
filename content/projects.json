@@ -11,7 +11,8 @@
     "tags": [
       "Unity",
       "C#",
-      "Architecture Orientée Data (ECS)"
+      "Architecture Orientée Data (ECS maison)",
+      "Mapper"
     ],
     "links": [
       {
@@ -31,39 +32,44 @@
         "type": "text"
       },
       {
-        "title": "Exemple de code",
+        "title": "ECS maison",
         "language": "C#",
-        "code": "public sealed class Example : MonoBehaviour\n{\n    private void Update()\n    {\n        // À remplacer par un extrait dont tu es fier.\n    }\n}",
+        "code": "public partial class World\n{\n    public ReadOnlySpan<EntityMeta> Metas => entityStores.AllElements;\n    public ReadOnlySpan<int> Entities => entityStores.AllIDs;\n    \n    private int maxEntities;\n    \n    private readonly IComponentStore[] componentStores;\n    private readonly EntityStore entityStores;\n    private int[] generations;\n    \n    private readonly Stack<int> freeIds = new ();\n    private int nextId;\n\n    public CommandBuffer Commands { get; private set; } = new();\n    \n    public World(int maxEntities)\n    {\n        this.maxEntities = Math.Max(maxEntities, 16);\n        componentStores = new IComponentStore[ComponentRegistry.MAX_COMPONENTS];\n        entityStores = new EntityStore(maxEntities);\n        generations = new int[maxEntities];\n    }\n    \n    public int GetGeneration(int entityID) => entityID >= 0 && entityID < generations.Length ? generations[entityID] : 0;\n\n    public ComponentStore<T> GetOrCreateStore<T>() where T : struct, IEntityComponent\n    {\n        var componentID = ComponentID<T>.Value;\n        \n        if(componentStores[componentID] is ComponentStore<T> store)\n            return store;\n        \n        var newStore = new ComponentStore<T>(maxEntities);\n        componentStores[componentID] = newStore;\n        return newStore;\n    }\n\n    public bool TryGetStore<T>(out ComponentStore<T> store) where T : struct, IEntityComponent\n    {\n        var componentStore = componentStores[ComponentID<T>.Value];\n        \n        if (componentStore == null)\n        {\n            store = null;\n            return false;\n        }\n\n        if (componentStore is not ComponentStore<T> compatible)\n        {\n            store = null;\n            return false;\n        }\n        \n        store = compatible;\n        return true;\n    }\n    \n    public Entity CreateEntity()\n    {\n        var id = freeIds.Count > 0 ? freeIds.Pop() : nextId++;\n        \n        EnsureCapacity(id + 1);\n        \n        entityStores.Set(id, new EntityMeta(true));\n        return new Entity(id, GetGeneration(id));\n    }\n\n    public void EnsureCapacity(int required)\n    {\n        if(required <= maxEntities)\n            return;\n        \n        AssertCanGrow();\n        \n        var lastCapacity = maxEntities;\n        while (lastCapacity < required)\n            lastCapacity *= 2;\n        \n        Array.Resize(ref generations, lastCapacity);\n        entityStores.EnsureCapacity(lastCapacity);\n        foreach (var store in componentStores)\n            store?.EnsureCapacity(lastCapacity);\n\n        maxEntities = lastCapacity;\n    }\n\n    public bool IsAlive(in Entity entity)\n    {\n        return entityStores.Has(entity.id) && GetGeneration(entity.id) == entity.generation;\n    }\n\n    public bool IsActive(in Entity entity)\n        => IsAlive(entity) && entityStores.GetRef(entity.id).IsActive;\n\n    public void Activate(in Entity entity)\n    {\n        if(!IsAlive(entity))\n            return;\n        \n        entityStores.GetRef(entity.id).Activate();\n    }\n\n    public void Deactivate(in Entity entity)\n    {\n        if(!IsAlive(entity))\n            return;\n        \n        entityStores.GetRef(entity.id).Deactivate();\n    }\n\n    public void DestroyEntity(in Entity entity)\n    {\n        using (HashSetPool<int>.Get(out var toDestroy))\n        {\n            if(!IsAlive(entity))\n                return;\n\n            AssertNoActiveQuery(nameof(DestroyEntity));\n            \n            toDestroy.Add(entity.id);\n\n            foreach (var id in toDestroy)\n                RemoveEntity(id);\n            \n        }\n    }\n\n    private void RemoveEntity(int entityId)\n    {\n        var mask = entityStores.GetRef(entityId).Mask;\n\n        foreach (var componentID in mask)\n            componentStores[componentID].TryRemove(entityId);\n        \n        \n        entityStores.TryRemove(entityId);\n\n        generations[entityId]++;\n        freeIds.Push(entityId);\n    }\n}",
         "type": "code"
       },
       {
-        "caption": "Lien YouTube, Vimeo ou fichier .mp4",
-        "type": "video"
+        "title": "Architecture avec le Mapper",
+        "language": "C#",
+        "code": "public abstract class CharacterData : GameDatabaseObject, ICharacterData\n{\n    [field: SerializeField, BoxGroup(\"Description\")]\n    public string Name { get; private set; }\n    \n    [field: SerializeField, BoxGroup(\"Metrics\")]\n    public float MaxHealth { get; private set; }\n    \n    [field: SerializeField, BoxGroup(\"References\")]\n    public PushbackData PushbackData { get; private set; }\n}\n\n\n[GenerateContainer]\npublic interface ICharacter<in TData> : IBehaviour<TData> where TData : CharacterData\n{\n    [AddToContainer]\n    void SetupEntity(TData data, EntitySetupContext context);\n}\n\n\npublic abstract class Character<TData> : ICharacter<TData> \nwhere TData : CharacterData\n{\n  public virtual void SetupEntity(TData data, EntitySetupContext context)\n  {\n      var address = context.address;\n      address.AddComponent(new PositionComponent());\n      address.AddComponent(new HealthComponent(data.MaxHealth));\n      \n      if (data.PushbackData != null)\n          address.AddComponent(new KnockbackReceiverComponent(data.PushbackData));\n  }\n}",
+        "type": "code"
       }
     ]
   },
   {
-    "id": "exemple-2",
-    "title": "Projet exemple 2",
-    "tagline": "À remplacer : le pitch du projet en une phrase.",
-    "year": "2025",
-    "type": "Projet perso",
-    "team": "Solo",
+    "id": "AntrosTCG",
+    "title": "AntrosTCG",
+    "year": "2026 - en cours",
+    "type": "Projet professionnel",
+    "role": "Stagiaire Développeur gameplay",
+    "team": "3",
+    "duration": "juin - août",
     "tags": [
       "Unity",
-      "Outil éditeur"
-    ],
-    "links": [
-      {
-        "label": "Code source",
-        "url": "https://github.com/YoannMnts",
-        "primary": true
-      }
+      "Outil éditeur",
+      "Programmation Orientée Data (ECS maison)",
+      "Architecture Editor / Data / Logique / Runtime / Visuel",
+      "Mapper maison",
+      "Génération Roslyn"
     ],
     "blocks": [
       {
-        "body": "À remplacer : description du projet.",
+        "title": "Ma contribution",
         "type": "text"
+      },
+      {
+        "title": "Système de Pathfinding dynamique",
+        "language": "C#",
+        "type": "code"
       }
     ]
   }
