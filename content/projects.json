@@ -28,7 +28,7 @@
       },
       {
         "title": "Ma contribution",
-        "body": "À remplacer : ce que tu as fait toi, les problèmes techniques rencontrés et comment tu les as résolus.",
+        "body": "J'ai pour la première fois essayé de réellement architecturer un projet en respectant les règles Editor / Data / Logic / Runtime / Visuel. \nJ'ai pu utiliser plein d'outils que j'avais récemment compris comme l'ECS (Entity Component System) ou encore le Mapper (liens Data / Logic) que j'ai recréé pour le projet.\nJ'ai également participé à la création du gameplay, notamment avec la création d'une tool qui relie du code à des animations, et au séquencement des phases de jeu grâce à une machine à phases (package externe).",
         "type": "text"
       },
       {
@@ -41,6 +41,12 @@
         "title": "Architecture avec le Mapper",
         "language": "C#",
         "code": "// Data asset that will be linked to its logic\npublic abstract class CharacterData : GameDatabaseObject, ICharacterData\n{\n    [field: SerializeField, BoxGroup(\"Description\")]\n    public string Name { get; private set; }\n    \n    [field: SerializeField, BoxGroup(\"Metrics\")]\n    public float MaxHealth { get; private set; }\n    \n    [field: SerializeField, BoxGroup(\"References\")]\n    public PushbackData PushbackData { get; private set; }\n}\n\n// Logic interface used to generate the container\n[GenerateContainer] // Attribute that generates the container through Roslyn source generation\npublic interface ICharacter<in TData> : IBehaviour<TData> where TData : CharacterData\n{\n    [AddToContainer] // Adds this method to the container\n    void SetupEntity(TData data, EntitySetupContext context);\n}\n\n// Logic object that implements the method\npublic abstract class Character<TData> : ICharacter<TData> \nwhere TData : CharacterData\n{\n  public virtual void SetupEntity(TData data, EntitySetupContext context)\n  {\n      var address = context.address;\n      address.AddComponent(new PositionComponent());\n      address.AddComponent(new HealthComponent(data.MaxHealth));\n      \n      if (data.PushbackData != null)\n          address.AddComponent(new KnockbackReceiverComponent(data.PushbackData));\n  }\n}\n\n\n// Usage elsewhere: the logic is accessed through the container, based on the data\nif (data.TryGet(out ICharacterContainer container))\n  container.SetupEntity(data, setupContext);",
+        "type": "code"
+      },
+      {
+        "title": "Tool qui relie l'animation à du code",
+        "language": "C#",
+        "code": "// Marker for the options attached to an animation (loop, charge time…)\npublic interface IAnimationFlag {}\n\n// Checks whether a flag of the given type is active on the current animation\n// Simple loop with no LINQ: no memory allocation, safe to call every frame\npublic bool Has<TFlag>(out TFlag flag) where TFlag : IAnimationFlag\n{\n    for (int i = 0; i < activeFlags.Count; i++)\n    {\n        if (activeFlags[i] is not TFlag compatible)\n            continue;\n\n        flag = compatible;\n        return true;\n    }\n\n    flag = default;\n    return false;\n}\n\n// Starts an attack animation and resets everything tied to the previous one\nprivate void Play(AnimationData data, HitboxHitHandler specificAction)\n{\n    // What happens on hit: the attack's own behaviour, or the default one\n    currentHit = specificAction ?? defaultHit;\n\n    bool loop = data.TryGetFlag(out LoopAnimation _);\n    \n    playId = actionAnimator.Play(data.AnimationClip, duration: data.PlayDuration, loop: loop);\n    \n    // The animation could not be played: stop the attack cleanly\n    if (playId < 0)\n    {\n        End();\n        return;\n    }\n\n    // Reset the attack state (timer, entities already hit…)\n    current = data;\n    currentSeconds = data.PlaySeconds;\n    startTime = Time.time;\n    previousTime = -1f;\n    alreadyHit.Clear();\n    activeFlags.Clear();\n}",
         "type": "code"
       }
     ]
