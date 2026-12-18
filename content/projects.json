@@ -2,7 +2,7 @@
   {
     "id": "LeReveilAnica",
     "title": "Le Réveil d'Anica",
-    "tagline": "**Accompagnez** et **protégez** un **vieux pèlerin** dans son dernier voyage pour sauvegarder ses connaissances",
+    "tagline": "Accompagnez et protégez un vieux pèlerin dans son dernier voyage pour sauvegarder ses connaissances",
     "year": "2026 - 2027",
     "type": "Projet de Fin d'Etude",
     "role": "Développeur gameplay",
@@ -16,7 +16,7 @@
     ],
     "blocks": [
       {
-        "title": "**Ma contribution**",
+        "title": "Ma contribution",
         "body": "J'ai pour la première fois essayé de réellement **architecturer** un projet en respectant les règles **Editor / Data / Logic / Runtime / Visuel**. \n\nJ'ai pu **créer plein d'outils** que j'avais récemment compris comme **l'ECS** (Entity Component System) ou encore le **Mapper** (liens Data / Logic).\n\nJ'ai également participé à la **création du gameplay**, notamment avec la **création d'une tool** qui **relie du code** à des **animations**, et au **séquencement des phases de jeu** grâce à une machine à phases (package externe).",
         "type": "text"
       },
