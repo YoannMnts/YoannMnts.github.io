@@ -329,6 +329,7 @@ a:hover { color: var(--accent-strong); }
 }
 
 .prose p { margin: 0 0 1rem; color: var(--text-muted); max-width: 65ch; }
+.project-detail .prose p { max-width: none; } /* Fiche projet : texte sur toute la largeur */
 .prose p:last-child { margin-bottom: 0; }
 
 .skills { display: grid; gap: 1.25rem; }
@@ -363,7 +364,7 @@ a:hover { color: var(--accent-strong); }
 /* ---------- Fenêtre projet ---------- */
 
 .project-dialog {
-  width: min(100% - 2rem, 980px);
+  width: min(100% - 2rem, 1200px);
   max-width: none;
   height: min(100% - 2rem, 100dvh - 2rem);
   max-height: none;
