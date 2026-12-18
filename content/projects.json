@@ -84,7 +84,7 @@
     "blocks": [
       {
         "title": "Ma contribution",
-        "body": "Lors de ce stage de 3 mois, j'ai eu la chance de faire plusieurs systèmes intégrés dans le jeu. Ces différents systèmes sont les suivants :\n- Pathfinder pour des grilles hexagonales avec un principe de redirection dynamique\n- Système de Statuts applicable sur des entités\n- Système de déployable permettant à des héros d’invoquer des entités secondaires\n- Système de Construction permettant au joueur d’invoquer un autre type d’entités depuis sa main\n- Système de Passif applicable sur des entités (via CommandListenerComponent)",
+        "body": "Lors de ce **stage de 3 mois**, j'ai eu la chance de faire plusieurs **systèmes intégrés** dans le jeu. Ces différents systèmes sont les suivants :\n- **Pathfinder** pour des **grilles hexagonales** avec un principe de **redirection dynamique**\n- Système de **Statuts** applicable sur des entités\n- Système de **déployable** permettant à des héros d’**invoquer des entités secondaires**\n- Système de **Construction** permettant au joueur d’**invoquer un autre type d’entités** depuis sa main\n- Système de **Passif** applicable sur des entités (via CommandListenerComponent)",
         "type": "text"
       },
       {
