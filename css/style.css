@@ -556,6 +556,7 @@ a:hover { color: var(--accent-strong); }
   font-family: var(--font-mono);
   font-size: .8rem;
 }
+.block-code-head span { font-size: 1rem; color: var(--text); } /* Titre de l'extrait de code */
 .copy-btn {
   padding: .2rem .6rem;
   border: 1px solid var(--border);
