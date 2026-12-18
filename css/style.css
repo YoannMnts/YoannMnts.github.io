@@ -577,7 +577,43 @@ a:hover { color: var(--accent-strong); }
   font-size: .85rem;
   line-height: 1.55;
   tab-size: 4;
+  transition: max-height .35s var(--ease);
 }
+
+/* Extrait replié : seules les premières lignes sont visibles, avec un fondu */
+.code-body { position: relative; }
+.block-code.is-collapsed pre {
+  max-height: calc(1rem + var(--collapsed-lines, 10) * 1.55em);
+  overflow-y: hidden;
+}
+.block-code.is-collapsed .code-body::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3.5rem;
+  background: linear-gradient(to bottom, rgb(10 13 18 / 0%), #0a0d12);
+  pointer-events: none;
+}
+
+.code-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  width: 100%;
+  padding: .45rem;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg-alt);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  cursor: pointer;
+  transition: color .2s var(--ease), background-color .2s var(--ease);
+}
+.code-toggle:hover { color: var(--text); background: var(--surface); }
+.code-toggle-arrow { display: inline-block; transition: transform .3s var(--ease); }
+.code-toggle[aria-expanded="true"] .code-toggle-arrow { transform: rotate(180deg); }
 
 /* Coloration syntaxique — couleurs du thème sombre de JetBrains Rider */
 .block-code {

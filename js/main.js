@@ -359,12 +359,81 @@ const blockRenderers = {
       setTimeout(() => { copyBtn.textContent = "Copier"; }, 1500);
     });
     const grammar = CODE_LANGUAGES[text(block.language).toLowerCase()];
-    return el("figure", { class: "block-code" }, [
+    const pre = el("pre", null, [el("code", { class: grammar ? `language-${grammar}` : null, text: code })]);
+    const figure = el("figure", { class: "block-code" }, [
       el("div", { class: "block-code-head" }, [el("span", { text: label || "Code" }), copyBtn]),
-      el("pre", null, [el("code", { class: grammar ? `language-${grammar}` : null, text: code })]),
+      el("div", { class: "code-body" }, [pre]),
     ]);
+
+    const lineCount = code.split("\n").length;
+    if (lineCount > CODE_COLLAPSED_LINES) makeCollapsible(figure, pre, lineCount);
+    return figure;
   },
 };
+
+/* ---------------------------------------------------------
+   Extraits de code repliables (aperçu des premières lignes)
+   --------------------------------------------------------- */
+
+// Nombre de lignes visibles quand un extrait est replié (le CSS lit la même valeur).
+const CODE_COLLAPSED_LINES = 10;
+
+function makeCollapsible(figure, pre, lineCount) {
+  const id = `code-${Math.random().toString(36).slice(2, 9)}`;
+  pre.id = id;
+  figure.classList.add("is-collapsed");
+  figure.style.setProperty("--collapsed-lines", CODE_COLLAPSED_LINES);
+
+  const label = el("span", { class: "code-toggle-label" });
+  const toggle = el("button", {
+    class: "code-toggle",
+    type: "button",
+    "aria-expanded": "false",
+    "aria-controls": id,
+  }, [el("span", { class: "code-toggle-arrow", "aria-hidden": "true", text: "▾" }), label]);
+
+  const updateLabel = (expanded) => {
+    label.textContent = expanded ? "Réduire" : `${lineCount} lignes`;
+    toggle.setAttribute("aria-expanded", String(expanded));
+  };
+  updateLabel(false);
+
+  toggle.addEventListener("click", () => {
+    const expand = figure.classList.contains("is-collapsed");
+    animateCode(figure, pre, expand);
+    updateLabel(expand);
+  });
+
+  figure.append(toggle);
+}
+
+/** Anime la hauteur du code entre l'aperçu et le contenu complet. */
+function animateCode(figure, pre, expand) {
+  const style = getComputedStyle(pre);
+  const collapsedHeight = parseFloat(style.paddingTop) + CODE_COLLAPSED_LINES * parseFloat(style.lineHeight);
+  const from = pre.getBoundingClientRect().height;
+  const to = expand ? pre.scrollHeight : collapsedHeight;
+
+  pre.style.maxHeight = `${from}px`;
+  figure.classList.toggle("is-collapsed", !expand);
+  void pre.offsetHeight; // applique la hauteur de départ avant d'animer
+  pre.style.maxHeight = `${to}px`;
+
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    pre.style.maxHeight = ""; // la hauteur repasse sous le contrôle du CSS
+    if (!expand) {
+      // Après repli d'un long extrait, on remonte au début du bloc s'il est sorti de l'écran.
+      const top = figure.getBoundingClientRect().top;
+      const viewTop = dom.dialogScroll.getBoundingClientRect().top;
+      if (top < viewTop) figure.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+  };
+  pre.addEventListener("transitionend", finish, { once: true });
+  setTimeout(finish, 450); // filet de sécurité si l'animation ne se déclenche pas
+}
 
 /* ---------------------------------------------------------
    Coloration syntaxique (Prism, chargé seulement si besoin)
