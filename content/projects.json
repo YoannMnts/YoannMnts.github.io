@@ -39,16 +39,18 @@
         "type": "code"
       },
       {
-        "images": [
-          "/assets/uploads/Extrait-AnimationConnector.gif",
-          "/assets/uploads/Extrait-AnimationConnector_2.gif",
-          "/assets/uploads/image_2026-12-18_141100901.png"
-        ],
-        "caption": "Extrait d'utilisation de la Tool",
-        "type": "gallery"
+        "src": "/assets/uploads/Extrait-AnimationConnector.gif",
+        "caption": "Extrait d'utilisation - Mettre en place une Hitbox",
+        "type": "image"
       },
       {
-        "src": "/assets/uploads/Extrait-AnimationConnector.gif",
+        "src": "/assets/uploads/Extrait-AnimationConnector_2.gif",
+        "caption": "Extrait d'utilisation - Ajouter un nouveau Flag",
+        "type": "image"
+      },
+      {
+        "src": "/assets/uploads/image_2026-12-18_141100901.png",
+        "caption": "Screen d'utilisation - Interface de la Tool",
         "type": "image"
       }
     ]
