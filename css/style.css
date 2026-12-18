@@ -333,7 +333,7 @@ a:hover { color: var(--accent-strong); }
 .prose p:last-child { margin-bottom: 0; }
 
 /* Mise en forme dans les textes : **gras**, *italique*, `code`, liens, listes */
-.prose strong { color: var(--text); font-weight: 650; }
+.prose strong { color: #cfd5df; font-weight: 550; }
 .prose em { font-style: italic; }
 .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .prose code {
@@ -478,9 +478,10 @@ a:hover { color: var(--accent-strong); }
 .detail-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.5rem; }
 
 .detail-facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 1rem;
+  /* Colonnes à la taille de leur contenu : 1rem entre les lignes, 3rem entre les colonnes */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
   margin: 0 0 1.5rem;
   padding: 1.1rem 1.25rem;
   background: var(--surface);
