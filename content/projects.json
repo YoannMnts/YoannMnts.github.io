@@ -39,7 +39,7 @@
       },
       {
         "title": "Animation Connector",
-        "body": "Pour les combats de ce projet, je devais déclencher des actions en fonction des animations. Plutôt que de coder chaque cas à la main, j'ai voulu créer un outil Editor utilisable aussi bien par les Game Designers que par les Artistes.\n\nJ'ai donc développé l'Animation Connector qui grâce à un système de flags, permet de déclencher des actions à une frame précise ou sur un intervalle de frames d'une animation.",
+        "body": "Pour les **combats** de ce projet, je devais **déclencher des actions en fonction des animations**. Plutôt que de **coder chaque cas à la main**, j'ai voulu **créer un outil** Editor **utilisable** aussi bien par les **Game Designers** que par les **Artistes**.\n\nJ'ai donc **développé** l'**Animation Connector** qui grâce à un **système de flags**, permet de **déclencher** des **actions** à une **frame précise** ou sur un **intervalle de frames** d'une animation.",
         "type": "text"
       },
       {
