@@ -500,7 +500,9 @@ a:hover { color: var(--accent-strong); }
 
 .block-text h3 { margin: 0 0 .75rem; font-size: 1.25rem; }
 
-.block-figure { margin: 0; }
+/* Image, vidéo et galerie : la légende s'affiche au-dessus, comme un mini titre */
+.block-figure,
+.block-gallery { display: flex; flex-direction: column; margin: 0; }
 .block-figure img,
 .block-figure video,
 .block-figure iframe {
@@ -512,13 +514,13 @@ a:hover { color: var(--accent-strong); }
 .block-figure iframe { aspect-ratio: 16 / 9; height: auto; }
 .block-figure figcaption,
 .block-gallery figcaption {
-  margin-top: .6rem;
-  color: var(--text-muted);
-  font-size: .9rem;
-  text-align: center;
+  order: -1;
+  margin-bottom: .6rem;
+  color: var(--text);
+  font-size: 1rem;
+  text-align: left;
 }
 
-.block-gallery { margin: 0; }
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
