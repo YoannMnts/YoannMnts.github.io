@@ -84,17 +84,71 @@ function isExternal(url) {
   return /^https?:/i.test(url) && !url.startsWith(location.origin);
 }
 
-/** Paragraphes séparés par une ligne vide, retours à la ligne simples conservés. */
-function paragraphs(value) {
+/*
+ * Mise en forme légère des textes (sous-ensemble de Markdown) :
+ *   ligne vide = nouveau paragraphe, « - » en début de ligne = liste à puces,
+ *   **gras**, *italique*, `code`, [texte](lien).
+ * Tout est construit en éléments DOM : aucun HTML tapé dans le texte n'est interprété.
+ */
+const INLINE_PATTERN = /\*\*(.+?)\*\*|`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)|\*([^*\s](?:[^*]*?[^*\s])?)\*/g;
+const LIST_ITEM_PATTERN = /^\s*[-•]\s+(.*)$/;
+
+function inline(line) {
   const nodes = [];
+  let last = 0;
+  for (const match of line.matchAll(INLINE_PATTERN)) {
+    if (match.index > last) nodes.push(line.slice(last, match.index));
+    const [whole, bold, code, linkLabel, linkUrl, italic] = match;
+
+    if (bold !== undefined) nodes.push(el("strong", null, inline(bold)));
+    else if (code !== undefined) nodes.push(el("code", { text: code }));
+    else if (italic !== undefined) nodes.push(el("em", null, inline(italic)));
+    else {
+      const url = safeUrl(linkUrl);
+      const external = isExternal(url);
+      nodes.push(url
+        ? el("a", { href: url, target: external ? "_blank" : null, rel: external ? "noopener" : null }, inline(linkLabel))
+        : whole);
+    }
+    last = match.index + whole.length;
+  }
+  if (last < line.length) nodes.push(line.slice(last));
+  return nodes;
+}
+
+/** Transforme un texte en paragraphes et listes à puces mis en forme. */
+function richText(value) {
+  const nodes = [];
+
   for (const chunk of text(value).split(/\n\s*\n/)) {
-    if (!chunk.trim()) continue;
-    const p = el("p");
-    chunk.trim().split("\n").forEach((line, i) => {
-      if (i > 0) p.append(el("br"));
-      p.append(line);
-    });
-    nodes.push(p);
+    let lines = [];
+    let items = [];
+
+    const flushParagraph = () => {
+      if (!lines.length) return;
+      const p = el("p");
+      lines.forEach((line, i) => {
+        if (i > 0) p.append(el("br"));
+        p.append(...inline(line));
+      });
+      nodes.push(p);
+      lines = [];
+    };
+    const flushList = () => {
+      if (!items.length) return;
+      nodes.push(el("ul", null, items.map((item) => el("li", null, inline(item)))));
+      items = [];
+    };
+
+    for (const raw of chunk.split("\n")) {
+      const line = raw.trim();
+      if (!line) continue;
+      const item = raw.match(LIST_ITEM_PATTERN);
+      if (item) { flushParagraph(); items.push(item[1].trim()); }
+      else { flushList(); lines.push(line); }
+    }
+    flushParagraph();
+    flushList();
   }
   return nodes;
 }
@@ -164,7 +218,7 @@ function renderProfile(profile) {
     else { link.target = "_blank"; link.rel = "noopener"; }
   }
 
-  dom.aboutText.replaceChildren(...paragraphs(profile.about));
+  dom.aboutText.replaceChildren(...richText(profile.about));
 
   const groups = list(profile.skills)
     .filter((g) => text(g.label) && list(g.items).length)
@@ -248,7 +302,7 @@ function caption(value) {
 
 const blockRenderers = {
   text(block) {
-    const body = paragraphs(block.body);
+    const body = richText(block.body);
     if (!body.length && !text(block.title)) return null;
     return el("section", { class: "block-text prose" }, [
       text(block.title) ? el("h3", { text: text(block.title) }) : null,

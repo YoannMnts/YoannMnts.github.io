@@ -332,6 +332,30 @@ a:hover { color: var(--accent-strong); }
 .project-detail .prose p { max-width: none; } /* Fiche projet : texte sur toute la largeur */
 .prose p:last-child { margin-bottom: 0; }
 
+/* Mise en forme dans les textes : **gras**, *italique*, `code`, liens, listes */
+.prose strong { color: var(--text); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose a { text-decoration: underline; text-underline-offset: 3px; }
+.prose code {
+  padding: .1em .4em;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: .88em;
+}
+.prose ul {
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
+  color: var(--text-muted);
+  max-width: 65ch;
+}
+.project-detail .prose ul { max-width: none; }
+.prose ul:last-child { margin-bottom: 0; }
+.prose li { margin: .3rem 0; padding-left: .2rem; }
+.prose li::marker { color: var(--accent); }
+
 .skills { display: grid; gap: 1.25rem; }
 .skill-group h3 {
   margin: 0 0 .6rem;

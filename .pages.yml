@@ -83,7 +83,7 @@ content:
               - name: body
                 label: Texte
                 type: text
-                description: Laisse une ligne vide entre deux paragraphes.
+                description: "Ligne vide = nouveau paragraphe · `- ` en début de ligne = liste à puces · **gras** · *italique* · `code` · [texte](https://lien)"
           - name: image
             label: Image
             fields:
@@ -151,7 +151,7 @@ content:
       - name: about
         label: À propos
         type: text
-        description: Laisse une ligne vide entre deux paragraphes.
+        description: "Ligne vide = nouveau paragraphe · `- ` en début de ligne = liste à puces · **gras** · *italique* · `code` · [texte](https://lien)"
       - name: skills
         label: Compétences
         type: object
