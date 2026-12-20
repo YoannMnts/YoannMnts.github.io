@@ -74,7 +74,7 @@
         "type": "image"
       },
       {
-        "title": "Tool qui relie l'animation à du code",
+        "title": "Animation Connector - Runner",
         "language": "C#",
         "code": "// Marker for the options attached to an animation (loop, charge time…)\npublic interface IAnimationFlag {}\n\npublic class AnimationRunner\n{\n  // Checks whether a flag of the given type is active on the current animation\n  // Simple loop with no LINQ: no memory allocation, safe to call every frame\n  public bool Has<TFlag>(out TFlag flag) where TFlag : IAnimationFlag\n  {\n      for (int i = 0; i < activeFlags.Count; i++)\n      {\n          if (activeFlags[i] is not TFlag compatible)\n              continue;\n  \n          flag = compatible;\n          return true;\n      }\n  \n      flag = default;\n      return false;\n  }\n  \n  // Starts an attack animation and resets everything tied to the previous one\n  private void Play(AnimationData data, HitboxHitHandler specificAction)\n  {\n      // What happens on hit: the attack's own behaviour, or the default one\n      currentHit = specificAction ?? defaultHit;\n  \n      bool loop = data.TryGetFlag(out LoopAnimation _);\n      \n      playId = actionAnimator.Play(data.AnimationClip, duration: data.PlayDuration, loop: loop);\n      \n      // The animation could not be played: stop the attack cleanly\n      if (playId < 0)\n      {\n          End();\n          return;\n      }\n  \n      // Reset the attack state (timer, entities already hit…)\n      current = data;\n      currentSeconds = data.PlaySeconds;\n      startTime = Time.time;\n      previousTime = -1f;\n      alreadyHit.Clear();\n      activeFlags.Clear();\n  }\n  \n  ...\n}",
         "type": "code"
