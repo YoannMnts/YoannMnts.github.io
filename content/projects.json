@@ -40,6 +40,7 @@
       {
         "title": "ECS maison - ISystem",
         "language": "C#",
+        "code": "// Detects entities whose health has dropped to 0 and marks them as dead\n[UpdateSystem] // Runs this system every frame\npublic struct DeathSystem : ISystem\n{\n    public void OnUpdate(in WorldState worldState, float deltaTime)\n    {\n        // Every entity with health that is not already dead\n        var query = EntityQuery.Base.WithAll<HealthComponent>().Without<DeadEntityTagComponent>();\n\n        foreach (var entityAddress in worldState.world.Query(query))\n        {\n            if(!entityAddress.TryGetComponent<HealthComponent>(out var healthComponent))\n                continue;\n            \n            if(healthComponent.Current > 0)\n                continue;\n            \n            // Tag with no data: the entity is now excluded from the query, so its death is handled only once\n            entityAddress.AddComponent(new DeadEntityTagComponent());\n            \n            // Notifies the other systems (animation, VFX, loot…) without them depending on this one\n            worldState.RegisterEvent(entityAddress.entity, new DeathEvent());\n        }\n    }\n}",
         "type": "code"
       },
       {
